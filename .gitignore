@@ -26,3 +26,7 @@ Desktop.ini
 *.swo
 *~ 
 .vercel
+
+# Local Goodreads exports (contain private notes/reviews)
+data/*.csv
+scripts/__pycache__/
