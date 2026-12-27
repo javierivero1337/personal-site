@@ -116,6 +116,16 @@ html.code-mode .reads-page .reads-rating .unrated {
   margin: 1.75rem 0 0.5rem;
 }
 
+.reads-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reads-year-select {
+  display: none;
+}
+
 .reads-stats {
   color: var(--reads-muted);
   font-size: 0.92rem;
@@ -333,33 +343,64 @@ html.code-mode .reads-page .reads-rating .unrated {
     width: min(1120px, calc(100% - 1.5rem));
   }
 
+  .reads-page .back-link {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .reads-page .back-link svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0 !important;
+  }
+
+  .reads-page .back-link-text,
+  .reads-lead,
+  .reads-stats,
+  .reads-year-nav {
+    display: none;
+  }
+
+  .reads-hero {
+    margin-bottom: 1.05rem;
+  }
+
+  .reads-hero h1 {
+    margin-bottom: 0;
+  }
+
+  .reads-toolbar {
+    justify-content: flex-start;
+    margin: 0 0 0.35rem;
+  }
+
+  .reads-year-select {
+    display: inline-block;
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 2.25rem;
+    max-width: 11.5rem;
+    padding: 0.42rem 1.85rem 0.42rem 0.9rem;
+    border: 1px solid var(--reads-line);
+    border-radius: 999px;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    color: var(--reads-ink);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
   .reads-year {
     margin-bottom: 2.1rem;
-    scroll-margin-top: 136px;
-  }
-
-  #sticky-nav.visible ~ .reads-shell .reads-year-nav {
-    top: 58px;
-  }
-
-  html.code-mode .reads-year,
-  body.code-mode .reads-year {
-    scroll-margin-top: 112px;
-  }
-
-  html.code-mode #sticky-nav.visible ~ .reads-shell .reads-year-nav,
-  body.code-mode #sticky-nav.visible ~ .reads-shell .reads-year-nav {
-    top: 52px;
+    scroll-margin-top: 4.5rem;
   }
 
   .reads-year-head {
     margin-bottom: 0.35rem;
-  }
-
-  .reads-year-nav a {
-    padding: 0.42rem 0.78rem;
-    min-height: 2.25rem;
-    align-items: center;
   }
 
   .reads-filter {
@@ -463,6 +504,7 @@ html.code-mode .reads-page .reads-rating .unrated {
 /* Keep chrome rows horizontal despite the global mobile flex override */
 .reads-page .reads-top,
 .reads-page .reads-toolbar,
+.reads-page .reads-filters,
 .reads-page .reads-year-head,
 .reads-page #sticky-nav .container,
 .reads-page .theme-toggle-container {
@@ -510,4 +552,19 @@ body.code-mode .reads-title {
 
 body.code-mode .reads-filter[aria-pressed="true"] {
   border-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  body.code-mode .reads-year-select,
+  html.code-mode .reads-year-select {
+    color: #f5f5f5;
+    border-color: #1f1f1f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%23a3a3a3' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  body.code-mode .reads-year-select option,
+  html.code-mode .reads-year-select option {
+    background: #000000;
+    color: #f5f5f5;
+  }
 }
