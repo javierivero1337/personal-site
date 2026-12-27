@@ -116,6 +116,16 @@ html.code-mode .reads-page .reads-rating .unrated {
   margin: 1.75rem 0 0.5rem;
 }
 
+.reads-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reads-year-select {
+  display: none;
+}
+
 .reads-stats {
   color: var(--reads-muted);
   font-size: 0.92rem;
@@ -142,6 +152,7 @@ html.code-mode .reads-page .reads-rating .unrated {
   position: sticky;
   top: 0;
   z-index: 20;
+  transition: top 0.2s ease;
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
@@ -183,6 +194,7 @@ html.code-mode .reads-page .reads-rating .unrated {
   padding-top: 1.5rem;
   margin-bottom: 2.75rem;
   scroll-margin-top: 4.5rem;
+  animation: none;
 }
 
 .reads-year-head {
@@ -326,7 +338,150 @@ html.code-mode .reads-page .reads-rating .unrated {
   font-size: 0.78rem;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 640px) {
+  .reads-shell {
+    width: min(1120px, calc(100% - 1.5rem));
+  }
+
+  .reads-page .back-link {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .reads-page .back-link svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0 !important;
+  }
+
+  .reads-page .back-link-text,
+  .reads-lead,
+  .reads-stats,
+  .reads-year-nav {
+    display: none;
+  }
+
+  .reads-hero {
+    margin-bottom: 1.05rem;
+  }
+
+  .reads-hero h1 {
+    margin-bottom: 0;
+  }
+
+  .reads-toolbar {
+    justify-content: flex-start;
+    margin: 0 0 0.35rem;
+  }
+
+  .reads-year-select {
+    display: inline-block;
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 2.25rem;
+    max-width: 11.5rem;
+    padding: 0.42rem 1.85rem 0.42rem 0.9rem;
+    border: 1px solid var(--reads-line);
+    border-radius: 999px;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    color: var(--reads-ink);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .reads-year {
+    margin-bottom: 2.1rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .reads-year-head {
+    margin-bottom: 0.35rem;
+  }
+
+  .reads-filter {
+    min-height: 2.25rem;
+    padding: 0.42rem 0.9rem;
+  }
+
+  .reads-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .reads-page .reads-card,
+  .reads-card {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.95rem;
+    width: 100%;
+    min-height: 4.75rem;
+    padding: 0.72rem 0.05rem;
+    border-bottom: 1px solid var(--reads-line);
+  }
+
+  .reads-card:last-child {
+    border-bottom: none;
+  }
+
+  .reads-page .reads-cover,
+  .reads-cover {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    max-width: 52px !important;
+    min-width: 52px;
+    height: 78px;
+    aspect-ratio: 2 / 3;
+    box-shadow: 0 3px 10px rgba(17, 24, 39, 0.1);
+  }
+
+  .reads-fallback {
+    padding: 0.28rem 0.22rem;
+  }
+
+  .reads-fallback strong {
+    -webkit-line-clamp: 4;
+    font-size: 0.42rem;
+    line-height: 1.15;
+  }
+
+  .reads-fallback span {
+    display: none;
+  }
+
+  .reads-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 0;
+  }
+
+  .reads-title {
+    font-size: 0.98rem;
+    line-height: 1.28;
+    -webkit-line-clamp: 2;
+  }
+
+  .reads-author {
+    margin-top: 0.16rem;
+    font-size: 0.8rem;
+  }
+
+  .reads-rating {
+    margin-top: 0.22rem;
+    font-size: 0.78rem;
+  }
+
+  .reads-card:active {
+    background: color-mix(in srgb, var(--reads-chip) 70%, transparent);
+  }
+}
+
+@media (min-width: 641px) {
   .reads-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.7rem 1.1rem;
@@ -349,6 +504,7 @@ html.code-mode .reads-page .reads-rating .unrated {
 /* Keep chrome rows horizontal despite the global mobile flex override */
 .reads-page .reads-top,
 .reads-page .reads-toolbar,
+.reads-page .reads-filters,
 .reads-page .reads-year-head,
 .reads-page #sticky-nav .container,
 .reads-page .theme-toggle-container {
@@ -374,6 +530,16 @@ body.code-mode .reads-cover {
   border-radius: 0;
 }
 
+@media (max-width: 640px) {
+  body.code-mode .reads-cover {
+    box-shadow: none;
+  }
+
+  body.code-mode .reads-card:active {
+    background: #0a0a0a;
+  }
+}
+
 body.code-mode .reads-card:hover .reads-title {
   color: #ffffff;
 }
@@ -386,4 +552,19 @@ body.code-mode .reads-title {
 
 body.code-mode .reads-filter[aria-pressed="true"] {
   border-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  body.code-mode .reads-year-select,
+  html.code-mode .reads-year-select {
+    color: #f5f5f5;
+    border-color: #1f1f1f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%23a3a3a3' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  body.code-mode .reads-year-select option,
+  html.code-mode .reads-year-select option {
+    background: #000000;
+    color: #f5f5f5;
+  }
 }

@@ -15,8 +15,8 @@
 <body class="reads-page bg-white text-gray-800">
     <nav id="sticky-nav" class="fixed top-0 left-0 w-full z-50">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center" style="width:min(1120px, calc(100% - 2rem));">
-            <a href="/" class="back-link inline-flex items-center group">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <a href="/" class="back-link inline-flex items-center group" aria-label="Back to Home">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 <span class="back-link-text">Back to Home</span>
@@ -36,8 +36,8 @@
 
     <div class="reads-shell">
         <div class="reads-top" id="top-bar">
-            <a href="/" class="back-link inline-flex items-center group">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <a href="/" class="back-link inline-flex items-center group" aria-label="Back to Home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 <span class="back-link-text">Back to Home</span>
@@ -62,7 +62,12 @@
 
         <div class="reads-toolbar">
             <div class="reads-stats" id="reads-stats">Loading the shelf…</div>
-            <button class="reads-filter" id="reads-five-star" type="button" aria-pressed="false">5★ only</button>
+            <div class="reads-filters">
+                <select class="reads-year-select" id="reads-year-select" aria-label="Filter by year">
+                    <option value="all">All years</option>
+                </select>
+                <button class="reads-filter" id="reads-five-star" type="button" aria-pressed="false">5★ only</button>
+            </div>
         </div>
 
         <nav class="reads-year-nav" id="reads-year-nav" aria-label="Years"></nav>
