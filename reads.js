@@ -105,6 +105,15 @@
         observeYears();
     }
 
+    navEl.addEventListener("click", function (event) {
+        const link = event.target.closest("a[data-year]");
+        if (!link) return;
+        const section = document.getElementById("year-" + link.dataset.year);
+        if (!section) return;
+        event.preventDefault();
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     function observeYears() {
         const links = [...navEl.querySelectorAll("a")];
         const sections = [...rootEl.querySelectorAll(".reads-year")];
