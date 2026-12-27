@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <title>Reads - Javier Rivero</title>
+    <meta name="description" content="A year-by-year shelf of books Javier Rivero has read.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reads.css">
+    <script src="script.js" defer></script>
+    <script src="reads.js" defer></script>
+</head>
+<body class="reads-page bg-white text-gray-800">
+    <nav id="sticky-nav" class="fixed top-0 left-0 w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center" style="width:min(1120px, calc(100% - 2rem));">
+            <a href="/" class="back-link inline-flex items-center group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span class="back-link-text">Back to Home</span>
+            </a>
+            <div class="theme-toggle-container flex rounded-md bg-gray-100 p-0.5">
+                <button id="light-mode-btn" class="theme-btn flex items-center justify-center rounded-md p-1 transition-all" aria-label="Light Mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+                <button id="code-mode-btn" class="theme-btn theme-code-btn flex items-center justify-center rounded-md p-1 transition-all" aria-label="Code view">
+                    <span>&lt;/&gt;</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="reads-shell">
+        <div class="reads-top" id="top-bar">
+            <a href="/" class="back-link inline-flex items-center group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span class="back-link-text">Back to Home</span>
+            </a>
+            <div class="theme-toggle-container flex rounded-md bg-gray-100 p-0.5">
+                <button id="top-light-mode-btn" class="theme-btn flex items-center justify-center rounded-md p-1 transition-all" aria-label="Light Mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+                <button id="top-code-mode-btn" class="theme-btn theme-code-btn flex items-center justify-center rounded-md p-1 transition-all" aria-label="Code view">
+                    <span>&lt;/&gt;</span>
+                </button>
+            </div>
+        </div>
+
+        <header class="reads-hero">
+            <div class="reads-kicker">A personal shelf</div>
+            <h1>Reads</h1>
+            <p class="reads-lead">The last six years in books, kept as a wall of covers. Titles, authors, and the stars I gave them.</p>
+        </header>
+
+        <div class="reads-toolbar">
+            <div class="reads-stats" id="reads-stats">Loading the shelf…</div>
+            <button class="reads-filter" id="reads-five-star" type="button" aria-pressed="false">5★ only</button>
+        </div>
+
+        <nav class="reads-year-nav" id="reads-year-nav" aria-label="Years"></nav>
+        <p class="reads-status" id="reads-status">Loading the shelf…</p>
+        <div id="reads-root"></div>
+
+        <footer class="reads-footer">
+            Covers and titles from my Goodreads library. Each book opens on Goodreads.
+        </footer>
+    </div>
+</body>
+</html>
